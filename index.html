@@ -77,11 +77,8 @@ function portadas(prefijo, hasta, contenedorId) {
   for (let g = 1; g <= hasta; g++) {
     const codigo = prefijo + "_" + pad(g);
     const fig = document.createElement("figure");
-    fig.style.display = "none";
     const img = new Image();
     img.alt = codigo;
-    img.loading = "lazy";
-    img.onload = () => { fig.style.display = ""; };
     img.onerror = () => { fig.remove(); };
     img.src = `${NUBE}/w_400,q_60,f_auto/${codigo}_01.webp`;
     const cap = document.createElement("figcaption");
