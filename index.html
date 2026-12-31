@@ -32,6 +32,7 @@
 #visor .fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;max-width:1100px;margin:0 auto}
 #visor img{width:100%;border-radius:12px}
 #cerrar{display:block;margin:0 auto 16px;background:var(--naranja);border:0;color:#14100e;font-weight:700;padding:11px 26px;border-radius:999px;cursor:pointer}
+img{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
 </style>
 </head>
 <body>
@@ -55,7 +56,7 @@
 </header>
 <main>
   <h2 class="modelos" id="modelos-sec">Agencia de Modelos</h2>
-  <p class="nota">Nuestras galerías. Lo exclusivo, en Telegram.</p>
+  <p class="nota">Nuestras galerías. exclusivo, en Telegram.</p>
   <div class="rejilla" id="modelos"></div>
 
   <h2 class="diseno" id="diseno-sec">Diseño Gráfico y Publicidad</h2>
@@ -110,6 +111,10 @@ function abrir(codigo) {
 }
 portadas("m", 500, "modelos");
 portadas("d", 100, "diseno");
+</script>
+<script>
+document.addEventListener("contextmenu", e => { if (e.target.tagName === "IMG") e.preventDefault(); });
+document.addEventListener("dragstart", e => { if (e.target.tagName === "IMG") e.preventDefault(); });
 </script>
 </body>
 </html>
