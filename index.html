@@ -22,10 +22,16 @@
   h2.modelos{color:var(--vino);filter:brightness(1.7)} h2.diseno{color:var(--morado);filter:brightness(1.6)}
   .nota{text-align:center;color:var(--suave);font-size:.92rem;margin:0 0 18px}
   .rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-  figure{margin:0;background:var(--tarjeta);border-radius:14px;overflow:hidden}
+  figure{margin:0;cursor:pointer;background:var(--tarjeta);border-radius:14px;overflow:hidden}
   figure img{width:100%;height:200px;object-fit:cover;display:block;background:#000}
   figcaption{padding:8px 10px;font-size:.82rem;color:var(--suave);letter-spacing:.12em;text-align:center}
   footer{text-align:center;color:var(--suave);padding:0 20px 40px;font-size:.9rem}
+#visor{position:fixed;inset:0;background:rgba(0,0,0,.94);display:none;overflow:auto;padding:24px 14px;z-index:9}
+#visor.abierto{display:block}
+#visor h3{text-align:center;letter-spacing:.15em}
+#visor .fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;max-width:1100px;margin:0 auto}
+#visor img{width:100%;border-radius:12px}
+#cerrar{display:block;margin:0 auto 16px;background:var(--naranja);border:0;color:#14100e;font-weight:700;padding:11px 26px;border-radius:999px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -63,6 +69,7 @@
   <h2 id="tecnologia">Tecnología</h2>
   <p class="nota">Consejos y buen uso de la tecnología, con Nexo 🦊 Muy pronto.</p>
 </main>
+<div id="visor"><button id="cerrar" onclick="document.getElementById('visor').classList.remove('abierto')">Cerrar ✕</button><h3 id="visor-titulo"></h3><div class="fotos" id="visor-fotos"></div></div>
 <footer>Zorvia 🦊 Puebla, MX · Exclusivo en Telegram</footer>
 <script>
 // Patrón confirmado con la liga de Zor el 2026-12-28:
@@ -81,11 +88,25 @@ function portadas(prefijo, hasta, contenedorId) {
     img.alt = codigo;
     img.onerror = () => { fig.remove(); };
     img.src = `${NUBE}/w_400,q_60,f_auto/${codigo}_01.webp`;
-    const cap = document.createElement("figcaption");
-    cap.textContent = codigo.toUpperCase();
-    fig.append(img, cap);
+    fig.onclick = () => abrir(codigo);
+    fig.append(img);
     cont.appendChild(fig);
   }
+}
+function abrir(codigo) {
+  const v = document.getElementById("visor");
+  document.getElementById("visor-titulo").textContent = "Galería Zorvia 🦊";
+  const cont = document.getElementById("visor-fotos");
+  cont.innerHTML = "";
+  for (let i = 1; i <= 30; i++) {
+    const img = new Image();
+    img.alt = codigo + "_" + String(i).padStart(2, "0");
+    img.onerror = () => img.remove();
+    img.src = `${NUBE}/w_1200,q_80,f_auto/${codigo}_${String(i).padStart(2, "0")}.webp`;
+    cont.appendChild(img);
+  }
+  v.classList.add("abierto");
+  v.scrollTop = 0;
 }
 portadas("m", 500, "modelos");
 portadas("d", 100, "diseno");
