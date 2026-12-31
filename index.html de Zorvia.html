@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zorvia 🦊 Marca &amp; Casa Creativa</title>
+<style>
+  :root{--fondo:#14100e;--tarjeta:#211a16;--texto:#f5ede6;--suave:#c9b8a8;--naranja:#e67e22;--vino:#a4123f;--morado:#7d3c98}
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--fondo);color:var(--texto)}
+  header{text-align:center;padding:44px 20px 10px}
+  h1{font-size:2.6rem;letter-spacing:.35em;margin:0;color:var(--naranja)}
+  .lema{color:var(--suave);margin:8px 0 4px;font-size:1.05rem}
+  .lineas{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:18px 16px 6px}
+  .lineas span{border:1px solid #4a3a30;border-radius:999px;padding:7px 14px;font-size:.92rem}
+  .botones{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:16px}
+  .botones a{background:transparent;border:1px solid var(--naranja);color:var(--naranja);text-decoration:none;padding:11px 22px;border-radius:999px;font-weight:600}
+  .exclusivo{max-width:760px;margin:10px auto 6px;background:linear-gradient(135deg,#2a0f1a,#211a16);border:1px solid var(--vino);border-radius:18px;padding:22px;text-align:center}
+  .exclusivo p{color:var(--suave);margin:6px 0 14px}
+  .exclusivo a{display:inline-block;background:var(--vino);color:#fff;text-decoration:none;padding:13px 28px;border-radius:999px;font-weight:700}
+  main{max-width:1100px;margin:0 auto;padding:10px 16px 50px}
+  h2{text-align:center;font-weight:600;letter-spacing:.08em;margin:30px 0 4px}
+  h2.modelos{color:var(--vino);filter:brightness(1.7)} h2.diseno{color:var(--morado);filter:brightness(1.6)}
+  .nota{text-align:center;color:var(--suave);font-size:.92rem;margin:0 0 18px}
+  .rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+  figure{margin:0;background:var(--tarjeta);border-radius:14px;overflow:hidden}
+  figure img{width:100%;height:200px;object-fit:cover;display:block;background:#000}
+  figcaption{padding:8px 10px;font-size:.82rem;color:var(--suave);letter-spacing:.12em;text-align:center}
+  footer{text-align:center;color:var(--suave);padding:0 20px 40px;font-size:.9rem}
+</style>
+</head>
+<body>
+<header>
+  <h1>ZORVIA 🦊</h1>
+  <p class="lema">Marca &amp; Casa Creativa · Puebla, MX</p>
+  <p class="lema">Modelos eróticas, no pornografía. Cada modelo pone sus límites.</p>
+  <div class="lineas">
+    <span>Agencia de Modelos</span><span>Diseño Gráfico y Publicidad</span><span>Radio Digital</span>
+    <span>Reparación de PC y Laptop</span><span>Tecnología</span>
+  </div>
+  <div class="botones">
+    <a href="https://www.instagram.com/zorviamodelagency">Instagram</a>
+    <a href="https://www.tiktok.com/@zorvia_modelagency">TikTok</a>
+  </div>
+  <section class="exclusivo">
+    <strong>Contenido exclusivo</strong>
+    <p>Lo que no se publica en redes vive en nuestro Telegram privado.</p>
+    <a href="https://t.me/+lUYGvxPKhKM0ZDMx">Entrar al Telegram exclusivo ↓</a>
+  </section>
+</header>
+<main>
+  <h2 class="modelos">Agencia de Modelos</h2>
+  <p class="nota">Nuestras galerías. Lo exclusivo, en Telegram.</p>
+  <div class="rejilla" id="modelos"></div>
+
+  <h2 class="diseno">Diseño Gráfico y Publicidad</h2>
+  <p class="nota">Playeras, gorras, almohadas, tazas y más.</p>
+  <div class="rejilla" id="diseno"></div>
+</main>
+<footer>Zorvia 🦊 Puebla, MX · Exclusivo en Telegram</footer>
+<script>
+// Patrón confirmado con la liga de Zor el 2026-12-28:
+// res.cloudinary.com/ez9hrjsx/image/upload/m_0001_10.webp
+// La página solo pide la primera foto de cada galería (_01);
+// si una galería aún no sube, simplemente no aparece.
+const NUBE = "https://res.cloudinary.com/ez9hrjsx/image/upload";
+const pad = n => String(n).padStart(4, "0");
+
+function portadas(prefijo, hasta, contenedorId) {
+  const cont = document.getElementById(contenedorId);
+  for (let g = 1; g <= hasta; g++) {
+    const codigo = prefijo + "_" + pad(g);
+    const fig = document.createElement("figure");
+    fig.style.display = "none";
+    const img = new Image();
+    img.alt = codigo;
+    img.loading = "lazy";
+    img.onload = () => { fig.style.display = ""; };
+    img.onerror = () => { fig.remove(); };
+    img.src = `${NUBE}/w_800/${codigo}_01.webp`;
+    const cap = document.createElement("figcaption");
+    cap.textContent = codigo.toUpperCase();
+    fig.append(img, cap);
+    cont.appendChild(fig);
+  }
+}
+portadas("m", 500, "modelos");
+portadas("d", 100, "diseno");
+</script>
+</body>
+</html>
